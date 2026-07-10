@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region where infrastructure will be deployed"
   type        = string
-  default     = "us-east-2"
+  default     = "us-east-1"
 }
 
 variable "project_name" {
@@ -9,3 +9,4 @@ variable "project_name" {
   type        = string
   default     = "ai-ops-platform"
 }
+

@@ -10,6 +10,16 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform working directory
+.terraform/
+
+# Crash logs
+crash.log
+
 # Logs
 *.log
 
@@ -26,3 +36,11 @@ venv/
 # IDEs
 .vscode/
 .idea/
+
+# aws credentials
+aws/
+*accessKey.csv
+*.pem
+
+# Notes
+Notes.md
