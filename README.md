@@ -22,18 +22,18 @@ This project aims to demonstrate the ability to:
 ---
 
 ## Planned Architecture
-
-```mermaid
+``` mermaid
 flowchart TD
 
     A[GitHub Repository]
-        --> B[GitHub Actions]
+    A --> B[GitHub Actions]
 
     B --> C[Terraform]
 
     C --> D[AWS Infrastructure]
 
     D --> E[API Gateway]
+
     E --> F[AWS Lambda AI Service]
 
     F --> G[Amazon S3]
@@ -42,7 +42,7 @@ flowchart TD
 
     I --> J[Dashboards]
     I --> K[Alarms]
-
+```
 ---
 
 ## Stage 1 - Project Foundation
