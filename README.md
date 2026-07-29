@@ -102,3 +102,16 @@ Implemented Infrastructure as Code using Terraform to provision AWS resources.
 - Used `terraform init`, `validate`, `plan`, and `apply`
 - Learned Terraform state management
 - Verified deployed resources using both Terraform and the AWS CLI
+
+---
+
+## Stage 2b - Remote Terraform State and Infrastructure Reliability
+
+Create backend so that Terraform workflow is safe for repeated use and future automation.
+
+Essentially, anogther bucket is needed to store the terraform state files. It is better to do this manually, and reference
+it as the backend source in the terraform code, such that terraform references that bucket and it's contents for the latest
+version of the states. We could have created a seperate terraform file that creates this infrastructure which this new 
+terraform file will reference as it's backend.
+
+--- 

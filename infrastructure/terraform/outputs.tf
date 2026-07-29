@@ -7,3 +7,8 @@ output "aws_region" {
   description = "AWS region used for deployment"
   value       = var.aws_region
 }
+
+output "api_endpoint" {
+  description = "Base URL for the AI Agent HTTP API"
+  value       = aws_apigatewayv2_api.ai_agent_api.api_endpoint
+}
