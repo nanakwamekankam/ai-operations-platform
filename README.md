@@ -21,28 +21,47 @@ This project aims to demonstrate the ability to:
 
 ---
 
-## Planned Architecture
-``` mermaid
+## Technology Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Cloud | AWS |
+| Infrastructure | Terraform |
+| Compute | AWS Lambda |
+| API | API Gateway |
+| AI | Amazon Bedrock (Nova Micro) |
+| Language | Python |
+| Storage | Amazon S3 |
+| Monitoring | CloudWatch (planned) |
+| CI/CD | GitHub Actions (planned) |
+| Version Control | Git |
+
+---
+
+## Architecture
+
+```mermaid
 flowchart TD
 
-    A[GitHub Repository]
-    A --> B[GitHub Actions]
+    Developer --> GitHub
 
-    B --> C[Terraform]
+    GitHub --> Terraform
 
-    C --> D[AWS Infrastructure]
+    Terraform --> S3State["Terraform State (S3 Backend)"]
 
-    D --> E[API Gateway]
+    Terraform --> APIGateway["Amazon API Gateway"]
 
-    E --> F[AWS Lambda AI Service]
+    Terraform --> Lambda["AWS Lambda"]
 
-    F --> G[Amazon S3]
-    F --> H[Vector Search]
-    F --> I[CloudWatch]
+    Lambda --> Bedrock["Amazon Bedrock (Nova Micro)"]
 
-    I --> J[Dashboards]
-    I --> K[Alarms]
+    Lambda --> CloudWatch["CloudWatch Logs"]
+
+    APIGateway --> Client["REST Client / Frontend"]
+
+    Client --> APIGateway
 ```
+
 ---
 
 ## Stage 1 - Project Foundation
@@ -104,14 +123,82 @@ Implemented Infrastructure as Code using Terraform to provision AWS resources.
 - Verified deployed resources using both Terraform and the AWS CLI
 
 ---
+## Stage 2b – Remote Terraform State and Infrastructure Reliability
 
-## Stage 2b - Remote Terraform State and Infrastructure Reliability
+Configured a remote Terraform backend using Amazon S3 to store infrastructure state safely outside the local machine.
 
-Create backend so that Terraform workflow is safe for repeated use and future automation.
+### Key Learning Outcomes
 
-Essentially, anogther bucket is needed to store the terraform state files. It is better to do this manually, and reference
-it as the backend source in the terraform code, such that terraform references that bucket and it's contents for the latest
-version of the states. We could have created a seperate terraform file that creates this infrastructure which this new 
-terraform file will reference as it's backend.
-
+- Remote Terraform state
+- Infrastructure collaboration
+- State versioning
+- Infrastructure recovery
+- Separation between managed infrastructure and Terraform backend
 --- 
+
+## Stage 3 – Serverless AI API
+
+Built the first production-style serverless AI endpoint using AWS Lambda, API Gateway, and Amazon Bedrock.
+
+### What was implemented
+
+- Created a Python Lambda handler
+- Packaged Lambda deployment artifacts
+- Automated Lambda deployment through Terraform
+- Created an HTTP API using API Gateway
+- Connected API Gateway to Lambda using Lambda Proxy Integration
+- Configured IAM execution roles and permissions
+- Implemented request validation and structured JSON responses
+- Successfully exposed a `/chat` REST endpoint
+
+### Key Learning Outcomes
+
+- Packaging Lambda deployment artifacts
+- API Gateway HTTP APIs
+- Lambda Proxy Integration
+- IAM execution roles
+- Terraform resource dependencies
+- API testing using cURL
+- Structured request/response handling
+
+---
+
+## Stage 4 – Amazon Bedrock Integration
+
+Integrated the serverless API with Amazon Bedrock to enable real AI inference.
+
+### What was implemented
+
+- Verified Bedrock model availability
+- Explored available foundation models
+- Tested the Converse API
+- Successfully invoked Amazon Nova Micro
+- Diagnosed cross-region inference profile behavior
+- Implemented direct model invocation using `amazon.nova-micro-v1:0`
+
+### Key Learning Outcomes
+
+- Amazon Bedrock model access
+- Converse API
+- Model IDs vs inference profiles
+- Cross-region inference
+- IAM permissions for AI services
+- End-to-end AI request flow
+
+---
+
+## Remaining Roadmap
+
+- [x] Terraform Infrastructure
+- [x] Remote Terraform State
+- [x] AWS Lambda
+- [x] API Gateway
+- [x] Amazon Bedrock Integration
+- [ ] Retrieval-Augmented Generation (RAG)
+- [ ] Amazon OpenSearch Vector Store
+- [ ] CloudWatch Dashboards
+- [ ] CloudWatch Alarms
+- [ ] GitHub Actions CI/CD
+- [ ] Automated Testing
+- [ ] Security Hardening
+- [ ] Cost Optimization
