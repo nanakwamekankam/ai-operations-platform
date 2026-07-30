@@ -1,3 +1,6 @@
+// Contains configurable values to avoid hardcoding
+// Allowing consistency in infrastructure code across development, staging, and production environments.
+
 variable "aws_region" {
   description = "AWS region where infrastructure will be deployed"
   type        = string

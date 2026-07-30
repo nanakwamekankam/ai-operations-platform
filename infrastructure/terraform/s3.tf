@@ -1,3 +1,6 @@
+// s3 bucket to store project files i.e. documents, logs, metrics, alarms etc.
+// not to be confused with backend s3 bucket that simply stores state files
+
 resource "random_string" "bucket_suffix" {
   length  = 6
   upper   = false

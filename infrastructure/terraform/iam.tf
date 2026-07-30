@@ -1,4 +1,4 @@
-# Assign IAM role for lambda execution
+# Initiate and define an IAM role 
 resource "aws_iam_role" "lambda_execution_role" {
   name = "${var.project_name}-lambda-execution-role"
 
@@ -19,7 +19,8 @@ resource "aws_iam_role" "lambda_execution_role" {
   })
 }
 
-# Attach the AWS-managed CloudWatch logging policy to lambda
+# Attach a Policy to the IAM role
+# The policy_arn includes writing logs to CloudWatch
 resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
   role = aws_iam_role.lambda_execution_role.name
 

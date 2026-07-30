@@ -1,3 +1,6 @@
+// Exposes useful values after deployment
+// To retrieve generated URLs, resource names, ARNs, and identifiers
+
 output "project_name" {
   description = "Project name used for resource naming"
   value       = var.project_name
