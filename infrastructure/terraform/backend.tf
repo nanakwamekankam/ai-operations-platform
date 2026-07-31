@@ -1,4 +1,4 @@
-// Tells Terraform where its current state should be stored
+# Tells Terraform where its current state is and should be stored
 
 terraform {
   backend "s3" {
