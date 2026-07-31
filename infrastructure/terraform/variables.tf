@@ -13,3 +13,14 @@ variable "project_name" {
   default     = "ai-ops-platform"
 }
 
+variable "bedrock_region" {
+  description = "AWS region for Amazon Bedrock"
+  type        = string
+  default     = "us-east-2"
+}
+
+variable "bedrock_model_id" {
+  description = "Amazon Bedrock model ID"
+  type        = string
+  default     = "amazon.nova-micro-v1:0"
+}

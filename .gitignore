@@ -47,3 +47,6 @@ Notes.md
 
 # Scratchwork
 scratchwork.py
+
+# Terraform saved plans
+*.tfplan

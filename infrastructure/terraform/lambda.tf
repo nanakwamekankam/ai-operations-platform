@@ -16,5 +16,15 @@ resource "aws_lambda_function" "ai_agent" {
 
   memory_size = 256
 
+  # Configure operating-system environment variables inside the Lambda runtime.
+  environment {
+    variables = {
+      BEDROCK_REGION   = var.bedrock_region
+      BEDROCK_MODEL_ID = var.bedrock_model_id
+    }
+  }
   tags = local.common_tags
+
 }
+
+
