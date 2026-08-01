@@ -22,5 +22,5 @@ variable "bedrock_region" {
 variable "bedrock_model_id" {
   description = "Amazon Bedrock model ID"
   type        = string
-  default     = "amazon.nova-micro-v1:0"
+  default     = "us.amazon.nova-2-lite-v1:0"
 }

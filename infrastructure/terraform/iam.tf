@@ -52,3 +52,11 @@ resource "aws_iam_role_policy" "lambda_bedrock_invoke" {
     ]
   })
 }
+
+# Attach Policy to IAM Role to Access Bedrock after invokation
+resource "aws_iam_role_bedrock_access" "lambda_bedrock_access" {
+  name = "${var.project_name}-lambda-bedrock-access"
+  role = aws_iam_role.lambda_execution_role.id
+
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}

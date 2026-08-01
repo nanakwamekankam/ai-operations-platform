@@ -1,0 +1,1 @@
+{"statusCode": 502, "headers": {"Content-Type": "application/json"}, "body": "{\"error\": \"The AI service could not process the request.\", \"request_id\": \"fd3e81fb-4ac1-41ab-bc5c-4edf05b9a9ac\"}"}
